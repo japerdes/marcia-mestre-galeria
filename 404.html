@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Márcia Mestre — A redirecionar…</title>
+    <script>
+      (function () {
+        var prefix = "/marcia-mestre-galeria";
+        var loc = window.location;
+        var path = loc.pathname || '/';
+        if (path.indexOf(prefix) === 0) {
+          path = path.slice(prefix.length);
+        }
+        var clean = path.replace(/^\/+|\/+$/g, '');
+        if (clean === 'instalar') {
+          loc.replace(prefix + '/instalar/' + loc.search + loc.hash);
+          return;
+        }
+        var search = loc.search ? loc.search.slice(1) : '';
+        var nextQs = clean
+          ? '?__route=' + encodeURIComponent(clean) + (search ? '&' + search : '')
+          : loc.search;
+        loc.replace(prefix + '/' + nextQs + loc.hash);
+      })();
+    </script>
+  </head>
+  <body style="background:#0c0e13;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
+    <p>A abrir portfólio Márcia Mestre…</p>
+  </body>
+</html>

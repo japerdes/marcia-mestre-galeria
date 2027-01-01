@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
+    <meta name="theme-color" content="#0c0e13" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Márcia Mestre" />
+    <title>Instalar Aplicação — Márcia Mestre</title>
+    <link rel="manifest" href="/marcia-mestre-galeria/app.webmanifest" />
+    <link rel="apple-touch-icon" href="/marcia-mestre-galeria/app-icons/apple-touch-icon.png" />
+    <link rel="icon" href="/marcia-mestre-galeria/app-icons/icon-192.png" type="image/png" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100dvh;
+        background: radial-gradient(circle at 20% 0%, rgba(10,132,255,0.22), transparent 44%),
+                    radial-gradient(circle at 90% 10%, rgba(56,189,248,0.14), transparent 36%),
+                    #0c0e13;
+        color: #f2f5fa;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Inter', sans-serif;
+        padding: max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .wrap { width: 100%; max-width: 920px; }
+      .hero {
+        border: 1px solid rgba(255,255,255,0.12);
+        background: linear-gradient(145deg, rgba(24,30,44,0.92), rgba(12,14,20,0.95));
+        border-radius: 24px;
+        padding: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 28px 80px -20px rgba(0,0,0,0.65);
+      }
+      .hero-left { display: flex; gap: 18px; align-items: center; max-width: 560px; }
+      .app-icon {
+        width: 72px; height: 72px; border-radius: 18px; flex-shrink: 0;
+        box-shadow: 0 12px 30px -6px rgba(10,132,255,0.5);
+        border: 1px solid rgba(255,255,255,0.18);
+      }
+      .pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        border: 1px solid rgba(56,189,248,0.35);
+        background: rgba(10,132,255,0.15);
+        color: #60a5fa;
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 11px; font-weight: 600;
+        margin-bottom: 8px;
+      }
+      h1 { font-size: 24px; letter-spacing: -0.02em; line-height: 1.15; }
+      .sub { color: #98a2b3; font-size: 13px; margin-top: 6px; line-height: 1.5; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        text-decoration: none; cursor: pointer;
+        border-radius: 11px; padding: 11px 18px;
+        font-size: 13px; font-weight: 600;
+        border: 1px solid rgba(255,255,255,0.16);
+        background: linear-gradient(180deg, #1f2431 0%, #181c26 100%);
+        color: #f2f5fa;
+        transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+      }
+      .btn:hover { border-color: rgba(10,132,255,0.65); transform: translateY(-1px); }
+      .btn-primary {
+        background: linear-gradient(180deg, #2193ff 0%, #0071e3 100%);
+        border-color: rgba(96,176,255,0.75);
+        color: #fff;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), 0 8px 24px -6px rgba(0,113,227,0.65);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .card {
+        border: 1px solid rgba(255,255,255,0.09);
+        background: rgba(18,21,28,0.92);
+        border-radius: 18px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .card.recommended {
+        border-color: rgba(10,132,255,0.7);
+        box-shadow: 0 0 0 1px rgba(10,132,255,0.35), 0 18px 42px -16px rgba(10,132,255,0.45);
+      }
+      .badge-rec {
+        display: none;
+        font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+        color: #38bdf8; letter-spacing: 0.04em; margin-bottom: 4px;
+      }
+      .card.recommended .badge-rec { display: block; }
+      .card h2 { font-size: 15px; font-weight: 600; }
+      .card p, .card li { font-size: 12px; color: #98a2b3; line-height: 1.5; }
+      .card ol { padding-left: 16px; margin-top: 4px; }
+      .stack { display: flex; flex-direction: column; gap: 7px; }
+      .foot {
+        text-align: center; margin-top: 18px;
+        font-size: 12px; color: #6c7587;
+      }
+      .foot a { color: #60a5fa; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-left">
+          <img class="app-icon" src="/marcia-mestre-galeria/app-icons/icon-192.png" alt="MM Estúdio Pro" />
+          <div>
+            <span class="pill" id="detected-pill">Instalador Oficial · v5.0</span>
+            <h1>Instalar MM Estúdio Pro</h1>
+            <p class="sub">
+              Escolha o instalador para o seu dispositivo e aceda diretamente ao painel
+              de gestão, loja de fotografias e editor visual de Márcia Mestre.
+            </p>
+          </div>
+        </div>
+        <div class="stack">
+          <button id="hero-launch-btn" class="btn btn-primary" type="button" onclick="window.__mmPcAction('launch-app')">
+            Abrir Aplicação PC Agora
+          </button>
+          <a id="hero-primary-btn" class="btn" href="/api/studio-cms/download-installer?file=setup-win" download="Instalar-MM-Estudio-Pro-Setup.exe">
+            Baixar Instalador Windows (.EXE)
+          </a>
+          <a class="btn" href="/marcia-mestre-galeria/admin">Abrir Estúdio no Browser →</a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card" id="card-windows">
+          <div>
+            <div class="badge-rec">Recomendado para este dispositivo</div>
+            <h2>Windows 10 / 11</h2>
+            <p>Instalador gráfico nativo com atalho no Ambiente de Trabalho, Menu Iniciar e desinstalador.</p>
+          </div>
+          <div class="stack">
+            <button class="btn btn-primary" type="button" onclick="window.__mmPcAction('launch-app')">
+              Abrir Aplicação PC Agora
+            </button>
+            <button class="btn" type="button" onclick="window.__mmPcAction('launch-setup')">
+              Abrir Instalador (.EXE)
+            </button>
+            <button class="btn" type="button" onclick="window.__mmPcAction('reveal-explorer')">
+              Mostrar na Pasta (Explorer)
+            </button>
+            <a class="btn" href="/api/studio-cms/download-installer?file=setup-win" download="Instalar-MM-Estudio-Pro-Setup.exe">
+              Baixar Setup (.EXE)
+            </a>
+          </div>
+        </article>
+
+        <article class="card" id="card-mac">
+          <div>
+            <div class="badge-rec">Recomendado para este dispositivo</div>
+            <h2>macOS (MacBook / iMac)</h2>
+            <p>Pacote <strong>MM Estúdio Pro.app</strong> pronto a extrair e arrastar para Aplicações.</p>
+          </div>
+          <div class="stack">
+            <a class="btn btn-primary" href="/api/studio-cms/download-installer?file=mac-app" download="MM-Estudio-Pro-macOS.zip">
+              Baixar App macOS (.ZIP)
+            </a>
+            <a class="btn" href="/api/studio-cms/download-launcher?os=mac" download="Abrir-MM-Estudio-Mac.command">
+              Lançador Rápido (.COMMAND)
+            </a>
+          </div>
+        </article>
+
+        <article class="card" id="card-android">
+          <div>
+            <div class="badge-rec">Recomendado para este dispositivo</div>
+            <h2>Android (APK Nativa &amp; Gmail Sync)</h2>
+            <p>Aplicação Android oficial assinada (<strong>MM-Estudio-Pro.apk</strong>) com início de sessão nativo Google/Gmail e sincronização instantânea em tempo real com o site.</p>
+          </div>
+          <div class="stack">
+            <a id="btn-android-apk" class="btn btn-primary" href="/marcia-mestre-galeria/instaladores/MM-Estudio-Pro.apk" download="MM-Estudio-Pro.apk">
+              Baixar Aplicação Android (.APK)
+            </a>
+            <button id="btn-android-install" class="btn" type="button">
+              Instalar versão Web (PWA)
+            </button>
+            <a class="btn" href="/marcia-mestre-galeria/admin">Abrir Estúdio no Chrome</a>
+          </div>
+        </article>
+
+        <article class="card" id="card-ios">
+          <div>
+            <div class="badge-rec">Recomendado para este dispositivo</div>
+            <h2>iPhone &amp; iPad (iOS)</h2>
+            <ol>
+              <li>Abra o Estúdio no <strong>Safari</strong>.</li>
+              <li>Toque em <strong>Partilhar</strong>.</li>
+              <li>Escolha <strong>Adicionar ao Ecrã Principal</strong>.</li>
+            </ol>
+          </div>
+          <a class="btn btn-primary" href="/marcia-mestre-galeria/admin">Abrir no Safari</a>
+        </article>
+      </section>
+
+      <p class="foot">
+        Acesso protegido por encriptação SHA-256 ·
+        <a href="/marcia-mestre-galeria/">Voltar ao Portfólio Público</a>
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        var ua = navigator.userAgent.toLowerCase();
+        var isIOS = /iphone|ipad|ipod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isAndroid = /android/.test(ua);
+        var isWin = /win/.test(ua);
+        var isMac = /mac/.test(ua) && !isIOS;
+
+        var pill = document.getElementById('detected-pill');
+        var heroBtn = document.getElementById('hero-primary-btn');
+        var deferredPrompt = null;
+
+        if (isWin) {
+          pill.textContent = 'Detetado: Windows · Instalador .EXE pronto';
+          document.getElementById('card-windows').classList.add('recommended');
+        } else if (isMac) {
+          pill.textContent = 'Detetado: macOS · Pacote .APP pronto';
+          document.getElementById('card-mac').classList.add('recommended');
+          heroBtn.textContent = 'Baixar App macOS (.ZIP)';
+          heroBtn.href = '/api/studio-cms/download-installer?file=mac-app';
+          heroBtn.setAttribute('download', 'MM-Estudio-Pro-macOS.zip');
+        } else if (isAndroid) {
+          pill.textContent = 'Detetado: Android · APK Nativa v5.1.0 pronta';
+          document.getElementById('card-android').classList.add('recommended');
+          heroBtn.textContent = 'Baixar Aplicação Android (.APK)';
+          heroBtn.href = '/instaladores/MM-Estudio-Pro.apk';
+          heroBtn.setAttribute('download', 'MM-Estudio-Pro.apk');
+        } else if (isIOS) {
+          pill.textContent = 'Detetado: iPhone / iPad · Safari Web App';
+          document.getElementById('card-ios').classList.add('recommended');
+          heroBtn.textContent = 'Abrir no Safari para Instalar';
+          heroBtn.href = '/admin';
+          heroBtn.removeAttribute('download');
+        }
+
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/marcia-mestre-galeria/sw-studio.js', { scope: '/marcia-mestre-galeria/' }).catch(function () {});
+        }
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+        });
+
+        var isStaticRemote = /github\.io$/i.test(window.location.hostname);
+        if (isStaticRemote) {
+          var relBase = 'https://github.com/japerdes/marcia-mestre-galeria/releases/download/v5.1.0';
+          var winLinks = document.querySelectorAll('a[href*="file=setup-win"]');
+          for (var wi = 0; wi < winLinks.length; wi++) {
+            winLinks[wi].href = relBase + '/Instalar-MM-Estudio-Pro-Setup.exe';
+          }
+          var macLinks = document.querySelectorAll('a[href*="file=mac-app"]');
+          for (var mi = 0; mi < macLinks.length; mi++) {
+            macLinks[mi].href = relBase + '/MM-Estudio-Pro-macOS.zip';
+          }
+          var launchBtn = document.getElementById('hero-launch-btn');
+          if (launchBtn) {
+            if (isAndroid) {
+              launchBtn.textContent = 'Baixar APK Android (.APK)';
+              launchBtn.onclick = function () {
+                window.location.href = '/marcia-mestre-galeria/instaladores/MM-Estudio-Pro.apk';
+              };
+            } else {
+              launchBtn.textContent = 'Instalar Aplicação Agora';
+              launchBtn.onclick = function () {
+                if (deferredPrompt) {
+                  deferredPrompt.prompt();
+                  deferredPrompt.userChoice.finally(function () { deferredPrompt = null; });
+                } else if (isIOS) {
+                  alert('No Safari (iPhone/iPad): toque em Partilhar e escolha "Adicionar ao Ecrã Principal".');
+                } else {
+                  alert('No menu do browser, escolha "Instalar aplicação" ou "Adicionar ao ecrã principal".');
+                }
+              };
+            }
+          }
+          if (heroBtn && !isAndroid) {
+            heroBtn.textContent = isWin
+              ? 'Baixar Instalador Windows (.EXE)'
+              : isMac
+                ? 'Baixar App macOS (.ZIP)'
+                : 'Abrir Portfólio →';
+            if (isWin) {
+              heroBtn.href = relBase + '/Instalar-MM-Estudio-Pro-Setup.exe';
+              heroBtn.setAttribute('download', 'Instalar-MM-Estudio-Pro-Setup.exe');
+            } else if (isMac) {
+              heroBtn.href = relBase + '/MM-Estudio-Pro-macOS.zip';
+              heroBtn.setAttribute('download', 'MM-Estudio-Pro-macOS.zip');
+            } else {
+              heroBtn.href = '/';
+              heroBtn.removeAttribute('download');
+            }
+          }
+        }
+
+        window.__mmPcAction = function (action) {
+          if (isStaticRemote) {
+            window.location.href = '/';
+            return;
+          }
+          fetch('/api/studio-cms/pc-action', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-MM-Studio-Client': '1'
+            },
+            body: JSON.stringify({ action: action })
+          }).then(function (r) {
+            if (!r.ok) throw new Error('remote');
+          }).catch(function () {
+            window.location.href = action === 'launch-setup'
+              ? '/api/studio-cms/download-installer?file=setup-win'
+              : '/api/studio-cms/download-installer?file=portable-win';
+          });
+        };
+
+        var androidBtn = document.getElementById('btn-android-install');
+        if (androidBtn) {
+          androidBtn.addEventListener('click', function () {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              deferredPrompt.userChoice.finally(function () { deferredPrompt = null; });
+            } else {
+              alert('No Chrome Android: abra o Estúdio (/admin), toque no menu ⋮ e escolha "Instalar aplicação" ou "Adicionar ao ecrã principal".');
+              window.location.href = '/marcia-mestre-galeria/admin';
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
