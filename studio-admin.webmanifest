@@ -1,0 +1,99 @@
+{
+  "id": "/marcia-mestre-galeria/admin",
+  "name": "MM Estúdio Pro — Admin",
+  "short_name": "MM Estúdio",
+  "description": "Aplicação oficial multi-dispositivo para gerir o portfólio, loja de fotografias, fontes, Liquid Glass e animações de Márcia Mestre.",
+  "lang": "pt-PT",
+  "start_url": "/marcia-mestre-galeria/admin",
+  "scope": "/marcia-mestre-galeria/",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#0c0e13",
+  "theme_color": "#0c0e13",
+  "orientation": "any",
+  "categories": [
+    "productivity",
+    "photo",
+    "design"
+  ],
+  "icons": [
+    {
+      "src": "/marcia-mestre-galeria/app-icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/marcia-mestre-galeria/app-icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/marcia-mestre-galeria/app-icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/marcia-mestre-galeria/app-icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Editor Visual",
+      "short_name": "Editar",
+      "description": "Abrir editor visual direto do portfólio",
+      "url": "/marcia-mestre-galeria/admin?tab=editar",
+      "icons": [
+        {
+          "src": "/marcia-mestre-galeria/app-icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Carregar Fotos",
+      "short_name": "Acervo",
+      "description": "Publicar novas obras a partir da câmara ou galeria",
+      "url": "/marcia-mestre-galeria/admin?tab=fotos",
+      "icons": [
+        {
+          "src": "/marcia-mestre-galeria/app-icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Loja & Marca de Água",
+      "short_name": "Loja",
+      "description": "Gerir preços, licenças e códigos de desbloqueio",
+      "url": "/marcia-mestre-galeria/admin?tab=loja",
+      "icons": [
+        {
+          "src": "/marcia-mestre-galeria/app-icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Temas & Direções Artísticas",
+      "short_name": "Temas",
+      "description": "Alternar looks completos e paletas Claro/Escuro",
+      "url": "/marcia-mestre-galeria/admin?tab=paleta",
+      "icons": [
+        {
+          "src": "/marcia-mestre-galeria/app-icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
