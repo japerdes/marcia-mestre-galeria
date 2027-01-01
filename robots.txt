@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://japerdes.github.io/marcia-mestre-galeria/sitemap.xml

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
+    <meta name="theme-color" content="#0c0e13" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Márcia Mestre" />
+    <title>Instalar Aplicação — Márcia Mestre</title>
+    <link rel="manifest" href="/marcia-mestre-galeria/app.webmanifest" />
+    <link rel="apple-touch-icon" href="/marcia-mestre-galeria/app-icons/apple-touch-icon.png" />
+    <link rel="icon" href="/marcia-mestre-galeria/app-icons/icon-192.png" type="image/png" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100dvh;
+        background: radial-gradient(circle at 20% 0%, rgba(10,132,255,0.22), transparent 44%),
+                    radial-gradient(circle at 90% 10%, rgba(56,189,248,0.14), transparent 36%),
+                    #0c0e13;
+        color: #f2f5fa;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Inter', sans-serif;
+        padding: max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .wrap { width: 100%; max-width: 920px; }
+      .hero {
+        border: 1px solid rgba(255,255,255,0.12);
+        background: linear-gradient(145deg, rgba(24,30,44,0.92), rgba(12,14,20,0.95));
+        border-radius: 24px;
+        padding: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 28px 80px -20px rgba(0,0,0,0.65);
+      }
+      .hero-left { display: flex; gap: 18px; align-items: center; max-width: 560px; }
+      .app-icon {
+        width: 72px; height: 72px; border-radius: 18px; flex-shrink: 0;
+        box-shadow: 0 12px 30px -6px rgba(10,132,255,0.5);
+        border: 1px solid rgba(255,255,255,0.18);
+      }
+      .pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        border: 1px solid rgba(56,189,248,0.35);
+        background: rgba(10,132,255,0.15);
+        color: #60a5fa;
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 11px; font-weight: 600;
+        margin-bottom: 8px;
+      }
+      h1 { font-size: 24px; letter-spacing: -0.02em; line-height: 1.15; }
+      .sub { color: #98a2b3; font-size: 13px; margin-top: 6px; line-height: 1.5; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        text-decoration: none; cursor: pointer;
+        border-radius: 11px; padding: 11px 18px;
+        font-size: 13px; font-weight: 600;
+        border: 1px solid rgba(255,255,255,0.16);
+        background: linear-gradient(180deg, #1f2431 0%, #181c26 100%);
+        color: #f2f5fa;
+        transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+      }
+      .btn:hover { border-color: rgba(10,132,255,0.65); transform: translateY(-1px); }
+      .btn-primary {
+        background: linear-gradient(180deg, #2193ff 0%, #0071e3 100%);
+        border-color: rgba(96,176,255,0.75);
+        color: #fff;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), 0 8px 24px -6px rgba(0,113,227,0.65);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .card {
+        border: 1px solid rgba(255,255,255,0.09);
+        background: rgba(18,21,28,0.92);
+        border-radius: 18px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .card.recommended {
+        border-color: rgba(10,132,255,0.7);
+        box-shadow: 0 0 0 1px rgba(10,132,255,0.35), 0 18px 42px -16px rgba(10,132,255,0.45);
+      }
+      .badge-rec {
+        display: none;
+        font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+        color: #38bdf8; letter-spacing: 0.04em; margin-bottom: 4px;
+      }
+      .card.recommended .badge-rec { display: block; }
+      .card h2 { font-size: 15px; font-weight: 600; }
+      .card p, .card li { font-size: 12px; color: #98a2b3; line-height: 1.5; }
+      .card ol { padding-left: 16px; margin-top: 4px; }
+      .stack { display: flex; flex-direction: column; gap: 7px; }
+      .foot {
+        text-align: center; margin-top: 18px;
+        font-size: 12px; color: #6c7587;
+      }
+      .foot a { color: #60a5fa; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-left">
+          <img class="app-icon" src="/marcia-mestre-galeria/app-icons/icon-192.png" alt="Márcia Mestre" />
+          <div>
+            <span class="pill" id="detected-pill">Aplicação Oficial · Márcia Mestre</span>
+            <h1>Instalar Aplicação — Márcia Mestre</h1>
+            <p class="sub">
+              Instale a aplicação oficial de Márcia Mestre no seu telemóvel, tablet ou
+              computador para explorar Fotografia a Cores, Preto &amp; Branco e MM DESIGN
+              em ecrã inteiro, guardar favoritos e aceder às suas fotografias.
+            </p>
+          </div>
+        </div>
+        <div class="stack">
+          <button id="hero-launch-btn" class="btn btn-primary" type="button">
+            Instalar Aplicação Agora
+          </button>
+          <a id="hero-primary-btn" class="btn" href="/marcia-mestre-galeria/">
+            Abrir Portfólio →
+          </a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card" id="card-android">
+          <div>
+            <div class="badge-rec">Recomendado para este dispositivo</div>
+            <h2>Android (Telemóvel &amp; Tablet)</h2>
+            <p>Aplicação Android oficial (<strong>Marcia-Mestre.apk</strong>) para navegar em ecrã inteiro, guardar favoritos e transferir fotografias.</p>
+          </div>
+          <div class="stack">
+            <a id="btn-android-apk" class="btn btn-primary" href="/marcia-mestre-galeria/instaladores/Marcia-Mestre.apk" download="Marcia-Mestre.apk">
+              Baixar Aplicação Android (.APK)
+            </a>
+            <button id="btn-android-install" class="btn" type="button">
+              Instalar versão Web (PWA)
+            </button>
+          </div>
+        </article>
+
+        <article class="card" id="card-ios">
+          <div>
+            <div class="badge-rec">Recomendado para este dispositivo</div>
+            <h2>iPhone &amp; iPad (iOS)</h2>
+            <ol>
+              <li>Abra o portfólio no <strong>Safari</strong>.</li>
+              <li>Toque em <strong>Partilhar</strong>.</li>
+              <li>Escolha <strong>Adicionar ao Ecrã Principal</strong>.</li>
+            </ol>
+          </div>
+          <a class="btn btn-primary" href="/marcia-mestre-galeria/">Abrir no Safari</a>
+        </article>
+
+        <article class="card" id="card-windows">
+          <div>
+            <div class="badge-rec">Recomendado para este dispositivo</div>
+            <h2>Windows 10 / 11</h2>
+            <p>Instale como aplicação nativa para abrir o portfólio em janela dedicada no Ambiente de Trabalho.</p>
+          </div>
+          <div class="stack">
+            <button id="btn-win-pwa" class="btn btn-primary" type="button">
+              Instalar no Windows (Browser)
+            </button>
+            <a class="btn" href="https://github.com/japerdes/marcia-mestre-galeria/releases/download/v5.2.2/Marcia-Mestre-Setup.exe" download="Marcia-Mestre-Setup.exe">
+              Baixar Instalador (.EXE)
+            </a>
+          </div>
+        </article>
+
+        <article class="card" id="card-mac">
+          <div>
+            <div class="badge-rec">Recomendado para este dispositivo</div>
+            <h2>macOS (MacBook / iMac)</h2>
+            <p>No Safari escolha <strong>Ficheiro → Adicionar à Dock</strong> ou transfira o pacote para macOS.</p>
+          </div>
+          <div class="stack">
+            <a class="btn btn-primary" href="https://github.com/japerdes/marcia-mestre-galeria/releases/download/v5.2.2/Marcia-Mestre-macOS.zip" download="Marcia-Mestre-macOS.zip">
+              Baixar App macOS (.ZIP)
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <p class="foot">
+        © Márcia Mestre · Fotografia &amp; Design Gráfico ·
+        <a href="/marcia-mestre-galeria/">Voltar ao Portfólio Público</a>
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        var ua = navigator.userAgent.toLowerCase();
+        var isIOS = /iphone|ipad|ipod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isAndroid = /android/.test(ua);
+        var isWin = /win/.test(ua);
+        var isMac = /mac/.test(ua) && !isIOS;
+
+        var pill = document.getElementById('detected-pill');
+        var heroLaunch = document.getElementById('hero-launch-btn');
+        var heroBtn = document.getElementById('hero-primary-btn');
+        var deferredPrompt = null;
+
+        var relBase = 'https://github.com/japerdes/marcia-mestre-galeria/releases/download/v5.2.2';
+
+        if (isAndroid) {
+          pill.textContent = 'Detetado: Android · APK Oficial v5.2.2';
+          document.getElementById('card-android').classList.add('recommended');
+          heroLaunch.textContent = 'Baixar Aplicação Android (.APK)';
+          heroLaunch.onclick = function () {
+            window.location.href = '/marcia-mestre-galeria/instaladores/Marcia-Mestre.apk';
+          };
+        } else if (isIOS) {
+          pill.textContent = 'Detetado: iPhone / iPad · Safari Web App';
+          document.getElementById('card-ios').classList.add('recommended');
+          heroLaunch.textContent = 'Como instalar no iPhone / iPad';
+          heroLaunch.onclick = function () {
+            alert('No Safari (iPhone/iPad): toque em Partilhar e escolha "Adicionar ao Ecrã Principal".');
+          };
+        } else if (isWin) {
+          pill.textContent = 'Detetado: Windows · Aplicação pronta';
+          document.getElementById('card-windows').classList.add('recommended');
+          heroBtn.textContent = 'Baixar Instalador (.EXE)';
+          heroBtn.href = relBase + '/Marcia-Mestre-Setup.exe';
+          heroBtn.setAttribute('download', 'Marcia-Mestre-Setup.exe');
+        } else if (isMac) {
+          pill.textContent = 'Detetado: macOS · Aplicação pronta';
+          document.getElementById('card-mac').classList.add('recommended');
+          heroBtn.textContent = 'Baixar App macOS (.ZIP)';
+          heroBtn.href = relBase + '/Marcia-Mestre-macOS.zip';
+          heroBtn.setAttribute('download', 'Marcia-Mestre-macOS.zip');
+        }
+
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/marcia-mestre-galeria/sw-studio.js', { scope: '/marcia-mestre-galeria/' }).catch(function () {});
+        }
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+        });
+
+        function triggerPwaInstall() {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.finally(function () { deferredPrompt = null; });
+          } else if (isIOS) {
+            alert('No Safari (iPhone/iPad): toque em Partilhar e escolha "Adicionar ao Ecrã Principal".');
+          } else {
+            alert('No menu do browser, escolha "Instalar aplicação" ou "Adicionar ao ecrã principal".');
+          }
+        }
+
+        if (!isAndroid && !isIOS) {
+          heroLaunch.onclick = triggerPwaInstall;
+        }
+        var winPwa = document.getElementById('btn-win-pwa');
+        if (winPwa) winPwa.addEventListener('click', triggerPwaInstall);
+
+        var androidBtn = document.getElementById('btn-android-install');
+        if (androidBtn) {
+          androidBtn.addEventListener('click', function () {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              deferredPrompt.userChoice.finally(function () { deferredPrompt = null; });
+            } else {
+              alert('No Chrome Android: abra o portfólio, toque no menu ⋮ e escolha "Instalar aplicação" ou "Adicionar ao ecrã principal".');
+              window.location.href = '/';
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
