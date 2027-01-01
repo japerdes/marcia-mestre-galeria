@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /marcia-mestre-galeria/admin
+Disallow: /marcia-mestre-galeria/studio-admin.webmanifest
+
+Sitemap: https://japerdes.github.io/marcia-mestre-galeria/sitemap.xml

@@ -1,0 +1,88 @@
+{
+  "id": "/marcia-mestre-galeria/",
+  "name": "Márcia Mestre — Galeria & Design",
+  "short_name": "Márcia Mestre",
+  "description": "Aplicação oficial do portfólio e galeria fotográfica de Márcia Mestre — Fotografia a Cores, Preto & Branco e MM DESIGN.",
+  "lang": "pt-PT",
+  "start_url": "/marcia-mestre-galeria/",
+  "scope": "/marcia-mestre-galeria/",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "orientation": "any",
+  "categories": [
+    "photo",
+    "art",
+    "design",
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "/marcia-mestre-galeria/app-icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/marcia-mestre-galeria/app-icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/marcia-mestre-galeria/app-icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/marcia-mestre-galeria/app-icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Fotografia a Cores",
+      "short_name": "Cores",
+      "description": "Explorar a coleção de fotografia a cores",
+      "url": "/marcia-mestre-galeria/fotografia-cores",
+      "icons": [
+        {
+          "src": "/marcia-mestre-galeria/app-icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Preto & Branco",
+      "short_name": "P&B",
+      "description": "Explorar a coleção monocromática",
+      "url": "/marcia-mestre-galeria/preto-e-branco",
+      "icons": [
+        {
+          "src": "/marcia-mestre-galeria/app-icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "MM DESIGN",
+      "short_name": "Design",
+      "description": "Identidades visuais, packaging e campanhas",
+      "url": "/marcia-mestre-galeria/design-grafico",
+      "icons": [
+        {
+          "src": "/marcia-mestre-galeria/app-icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
